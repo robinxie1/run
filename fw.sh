@@ -1,5 +1,5 @@
 if [ -z "$WAN_IF" ]; then
-  echo "未检测到默认出口网卡，请检查服务器网络。"
+  echo "cann't find the output netcard,pls check it"
 else
   cat > /etc/wireguard/wg0.conf <<EOF
 [Interface]
@@ -24,5 +24,5 @@ AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 EOF
 
-  echo "配置完成，出口网卡：$WAN_IF"
+  echo "configure is done , the output netport is：$WAN_IF"
 fi
