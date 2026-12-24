@@ -6,21 +6,17 @@ else
 Address = 10.66.66.1/24
 ListenPort = 51820
 PrivateKey = $SERVER_PRIVATE_KEY
-
 PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT; iptables -t nat -A POSTROUTING -s 10.66.66.0/24 -o $WAN_IF -j MASQUERADE
 PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT; iptables -t nat -D POSTROUTING -s 10.66.66.0/24 -o $WAN_IF -j MASQUERADE
-
 [Peer]
 PublicKey = $CLIENT_PUBLIC_KEY
 AllowedIPs = 10.66.66.2/32
 EOF
-
   cat > /etc/wireguard/client1.conf <<EOF
 [Interface]
 PrivateKey = $CLIENT_PRIVATE_KEY
 Address = 10.66.66.2/32
 DNS = 1.1.1.1
-
 [Peer]
 PublicKey = $SERVER_PUBLIC_KEY
 Endpoint = $SERVER_IP:51820
