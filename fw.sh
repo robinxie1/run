@@ -1,3 +1,4 @@
+WAN_IF=$(ip -4 route show default | awk '/default/ {print $5; exit}')
 if [ -z "$WAN_IF" ]; then
   echo "cann't find the output netcard,pls check it"
 else
